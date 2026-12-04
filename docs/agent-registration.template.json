@@ -1,0 +1,13 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Corridor Agent",
+  "description": "Invoicing and payout agent: converts USD₮ to cNGN on Textile FX and pays Nigerian freelancers, within owner-set spend caps.",
+  "image": "TODO: https URL of the logo",
+  "services": [
+    { "name": "web", "endpoint": "TODO: https URL of the demo or repo" }
+  ],
+  "x402Support": false,
+  "active": true,
+  "supportedTrust": ["reputation"],
+  "registrations": []
+}

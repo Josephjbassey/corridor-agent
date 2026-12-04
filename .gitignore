@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+.self/
+
+# runtime data (ledger may hold addresses and invoice details)
+data/*
+!data/.gitkeep
+
+# node / build
+node_modules/
+dist/
+build/
+coverage/
+.tsbuildinfo
+*.log
+npm-debug.log*
+
+# editor / OS
+.DS_Store
+.vscode/
+.idea/

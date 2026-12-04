@@ -1,0 +1,32 @@
+{
+  "name": "corridor-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview-quote": "tsx scripts/preview-quote.ts",
+    "register-8004": "tsx scripts/register-8004.ts",
+    "verify-tags": "tsx scripts/verify-tags.ts",
+    "export-evidence": "tsx scripts/export-evidence.ts"
+  },
+  "dependencies": {
+    "@celo/attribution-tags": "^0.7.0",
+    "@hono/node-server": "^2.1.11",
+    "dotenv": "^18.0.10",
+    "hono": "^4.13.23",
+    "viem": "^2.58.8",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
