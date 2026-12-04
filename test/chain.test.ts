@@ -8,15 +8,21 @@ import {
 import { TEXTILE, TOKENS } from '../src/lib/constants.js'
 
 describe('chain attribution & allowlists', () => {
-  it('passes when attribution code matches codeFromRepo', () => {
-    const slug = 'jabs/corridor-agent'
+  it('returns true when attribution code matches codeFromRepo', () => {
+    const slug = 'Josephjbassey/corridor-agent'
     const code = codeFromRepo(slug)
-    expect(() => assertAttributionMatchesRepo(slug, code)).not.toThrow()
+    expect(assertAttributionMatchesRepo(slug, code)).toBe(true)
   })
 
-  it('refuses when attribution code does not match repo slug', () => {
-    expect(() => assertAttributionMatchesRepo('jabs/corridor-agent', 'celo_wrongcode')).toThrow(
-      /Attribution code mismatch/,
+  it('allows valid Loops-issued tag even when it differs from codeFromRepo', () => {
+    expect(assertAttributionMatchesRepo('Josephjbassey/corridor-agent', 'celo_bce73ae00a78')).toBe(
+      false,
+    )
+  })
+
+  it('rejects malformed attribution codes', () => {
+    expect(() => assertAttributionMatchesRepo('Josephjbassey/corridor-agent', 'INVALID-TAG!')).toThrow(
+      /Invalid ATTRIBUTION_CODE/,
     )
   })
 

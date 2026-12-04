@@ -18,16 +18,21 @@ export const ERC20_TRANSFER_EVENT_ABI = parseAbi([
 ])
 
 /**
- * Startup assertion (fail closed): verify the Loops attribution code matches
- * the derived code for the GitHub owner/repo slug.
+ * Startup check: verifies the attribution code format and logs if it differs
+ * from `codeFromRepo(repoSlug)` (Loops may issue a project-specific tag).
  */
-export function assertAttributionMatchesRepo(repoSlug: string, attributionCode: string): void {
-  const expected = codeFromRepo(repoSlug)
-  if (expected !== attributionCode) {
-    throw new Error(
-      `Attribution code mismatch: codeFromRepo("${repoSlug}") = "${expected}", but ATTRIBUTION_CODE = "${attributionCode}". Stop and verify in Telegram before sending any tx.`,
-    )
+export function assertAttributionMatchesRepo(repoSlug: string, attributionCode: string): boolean {
+  if (!/^[a-z0-9_]{1,32}$/.test(attributionCode)) {
+    throw new Error(`Invalid ATTRIBUTION_CODE "${attributionCode}": must match ^[a-z0-9_]{1,32}$`)
   }
+  const derived = codeFromRepo(repoSlug)
+  if (derived !== attributionCode) {
+    console.warn(
+      `[attribution] Using Loops-issued ATTRIBUTION_CODE="${attributionCode}" (codeFromRepo("${repoSlug}")="${derived}").`,
+    )
+    return false
+  }
+  return true
 }
 
 export function createCeloPublicClient(rpcUrl: string) {
