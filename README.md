@@ -34,7 +34,7 @@ flowchart LR
 
 ## On-chain identity and attribution
 
-- **ERC-8004 Identity Registry (Celo mainnet)**: `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432` (Agent ID: TODO after `npm run register-8004`).
+- **ERC-8004 Identity Registry (Celo mainnet)**: `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432` (Agent ID: `10241` — [registration tx](https://celoscan.io/tx/0x13d42b0400f2043879a4cfcb3da62e3726645bb58bc4efebd508e5094310ba65)).
 - **ERC-8021 Attribution**: Wired into the viem wallet client via `@celo/attribution-tags` (`withAttribution`) with a fail-closed startup check (`codeFromRepo(GITHUB_REPO_SLUG) === ATTRIBUTION_CODE`).
 - **Verify**: `npm run verify-tags`
 
