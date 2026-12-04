@@ -2,7 +2,7 @@
   "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
   "name": "Corridor Agent",
   "description": "Invoicing and payout agent on Celo: a client pays an invoice in USD₮, the agent converts to cNGN on Textile FX (ERC-8021 tagged) and pays Nigerian freelancers in cNGN within hard spend caps and human approval.",
-  "image": "https://raw.githubusercontent.com/Josephjbassey/corridor-agent/main/docs/logo.png",
+  "image": "https://github.com/Josephjbassey.png",
   "services": [
     {
       "name": "web",
